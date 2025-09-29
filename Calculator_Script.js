@@ -42,6 +42,17 @@ function integrateXexp(m, n) {
     return (m * Math.exp(m) + n * Math.exp(n) + 2 * sum) * h * 0.5;
 }
 
+function integratesqtan(m, n) {
+    let subdiv = 10000;
+    let h = (m - n) / subdiv;
+    let sum = 0.0;
+    for (let i = 1; i < subdiv; i++) {
+        let x = n + i * h;
+        sum += x * Math.sqrt(Math.tan(x));
+    }
+    return (m * Math.sqrt(Math.tan(m)) + n * Math.sqrt(Math.tan(n)) + 2 * sum) * h * 0.5;
+}
+
 function calculate() {
     let func = document.getElementById("func").value;
     let m = parseFloat(document.getElementById("upper").value);
@@ -59,6 +70,7 @@ function calculate() {
         case "cos": result = integrateCos(m, n); break;
         case "tan": result = integrateTan(m, n); break;
         case "xexp": result = integrateXexp(m, n); break;
+        case "sqtan": result = integratesqtan(m,n); break;
     }
 
     document.getElementById("result").innerText = "Integral = " + result.toFixed(6);
